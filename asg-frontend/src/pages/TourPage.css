@@ -1,0 +1,178 @@
+/* ====== GLOBAL ====== */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+.tour-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.tour-page h1, .tour-page h2 {
+  color: #222;
+}
+
+.tour-page p {
+  line-height: 1.6;
+}
+
+/* ====== REDUIRE LES ESPACES DES SECTIONS ====== */
+section {
+  padding: 30px 20px; /* 30px vertical, 20px horizontal */
+}
+
+/* ====== HEADER ====== */
+.tour-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tour-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.tour-header p {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+/* ====== MEDIA SECTIONS (Vidéos / Photos / Souvenirs) ====== */
+.media-section {
+  margin-bottom: 20px;
+}
+
+.section { 
+  padding: 60px;
+}
+
+.media-section h2 {
+  margin-bottom: 15px;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.media-placeholder {
+  background-color: #ddd;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-weight: bold;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.media-placeholder:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ====== DESCRIPTION ====== */
+.description-section {
+  margin-bottom: 20px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ====== PRICING ====== */
+.pricing-section {
+  margin-bottom: 20px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.pricing-section ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.pricing-section li {
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+/* ====== BOOKING FORM ====== */
+.booking-form-section {
+  margin-bottom: 50px;
+}
+
+.booking-form-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.booking-form {
+  display: grid;
+  gap: 15px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.booking-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.booking-form input,
+.booking-form select {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.booking-form button {
+  background-color: #ff5a5f;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.booking-form button:hover {
+  background-color: #e04848;
+  transform: scale(1.05);
+}
+
+/* ====== RESPONSIVE ====== */
+@media screen and (max-width: 768px) {
+  .media-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .tour-header h1 {
+    font-size: 2rem;
+  }
+
+  .tour-header p {
+    font-size: 1rem;
+  }
+}

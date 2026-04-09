@@ -1,22 +1,25 @@
-import React, { useEffect } from "react";
+// src/pages/Home.js
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
-import BookingForm from "../components/BookingForm";
 
 function Home() {
+  // Etat pour afficher le menu réservation
+  const [showMenu, setShowMenu] = useState(false);
 
   // Animation au scroll
   useEffect(() => {
     const sections = document.querySelectorAll(".section");
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
         }
       });
     });
 
-    sections.forEach(section => observer.observe(section));
+    sections.forEach((section) => observer.observe(section));
   }, []);
 
   return (
@@ -27,7 +30,6 @@ function Home() {
         <ul>
           <li><a href="#home">Accueil</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#booking">Réservations</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -44,70 +46,103 @@ function Home() {
         <p>Réservez vos visites, transports, hôtels et expériences facilement</p>
       </header>
 
-      {/* BOOKING */}
-      <section className="booking-section section" id="booking">
-        <BookingForm />
+      {/* BOUTON RESERVER */}
+      <section className="booking-section section">
+        <button 
+          className="cta-button"
+          onClick={() => setShowMenu(!showMenu)}
+        >
+          Réserver maintenant
+        </button>
+
+        {showMenu && (
+          <div className="booking-menu">
+            <h3>Choisissez une destination</h3>
+            <ul>
+              <li><Link to="/tour-paris">Tour de Paris</Link></li>
+              <li><Link to="/versailles">Versailles</Link></li>
+              <li><Link to="/mont-saint-michel">Mont-Saint-Michel</Link></li>
+              <li><Link to="/tour-eiffel">Tour Eiffel</Link></li>
+              <li><Link to="/louvre">Louvre</Link></li>
+              <li><Link to="/notre-dame">Notre-Dame</Link></li>
+              <li><Link to="/seine-croisiere">Croisière sur la Seine</Link></li>
+              <li><Link to="/disneyland">Disneyland Paris</Link></li>
+            </ul>
+          </div>
+        )}
       </section>
 
-      {/* EXPÉRIENCES */}
+      {/* EXPÉRIENCES & ACTIVITÉS */}
       <section className="experiences-section section">
         <h2>Expériences & Activités</h2>
         <div className="cards">
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Tour de Paris</div>
+            <Link to="/tour-paris">
+              <div className="card-image"></div>
+              <div className="card-title">Tour de Paris</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Versailles</div>
+            <Link to="/versailles">
+              <div className="card-image"></div>
+              <div className="card-title">Versailles</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Mont-Saint-Michel</div>
+            <Link to="/mont-saint-michel">
+              <div className="card-image"></div>
+              <div className="card-title">Mont-Saint-Michel</div>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* LIEUX */}
+      {/* SITES DES LIEUX */}
       <section className="locations-section section">
         <h2>Sites des lieux</h2>
         <div className="cards">
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Tour Eiffel</div>
+            <Link to="/tour-eiffel">
+              <div className="card-image"></div>
+              <div className="card-title">Tour Eiffel</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Louvre</div>
+            <Link to="/louvre">
+              <div className="card-image"></div>
+              <div className="card-title">Louvre</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Notre-Dame</div>
+            <Link to="/notre-dame">
+              <div className="card-image"></div>
+              <div className="card-title">Notre-Dame</div>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* HÔTELS */}
+      {/* MEILLEURS HÔTELS */}
       <section className="hotels-section section">
         <h2>Meilleurs hôtels</h2>
         <div className="cards">
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Hôtel Paris</div>
+            <Link to="/hotel-paris">
+              <div className="card-image"></div>
+              <div className="card-title">Hôtel Paris</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Hôtel Versailles</div>
+            <Link to="/hotel-versailles">
+              <div className="card-image"></div>
+              <div className="card-title">Hôtel Versailles</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Hôtel Luxe</div>
+            <Link to="/hotel-luxe">
+              <div className="card-image"></div>
+              <div className="card-title">Hôtel Luxe</div>
+            </Link>
           </div>
         </div>
       </section>
@@ -121,23 +156,27 @@ function Home() {
         </p>
       </section>
 
-      {/* OFFRES */}
+      {/* OFFRES SPÉCIALES */}
       <section className="offers-section section">
         <h2>Offres spéciales</h2>
         <div className="cards">
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Pack Photos</div>
+            <Link to="/pack-photos">
+              <div className="card-image"></div>
+              <div className="card-title">Pack Photos</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Pack Influenceur</div>
+            <Link to="/pack-influenceur">
+              <div className="card-image"></div>
+              <div className="card-title">Pack Influenceur</div>
+            </Link>
           </div>
-
           <div className="card">
-            <div className="card-image"></div>
-            <div className="card-title">Pack Arrivée</div>
+            <Link to="/pack-arrivee">
+              <div className="card-image"></div>
+              <div className="card-title">Pack Arrivée</div>
+            </Link>
           </div>
         </div>
       </section>

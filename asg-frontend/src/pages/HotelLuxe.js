@@ -41,6 +41,7 @@ function HotelLuxe() {
       <section className="media-section"><h2>Souvenirs</h2>
         <div className="media-grid">
           <div className="media-placeholder">Souvenir 1</div>
+	  <div className="media-placeholder">Souvenir 2</div>
         </div>
       </section>
 

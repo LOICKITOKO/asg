@@ -21,6 +21,23 @@ body, html {
   line-height: 1.6;
 }
 
+.card-image {
+    height: 350%;
+    background: #bbb;
+    transition: 0.5s;
+    padding: 0;
+}
+
+.card {
+    position: relative;
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #ddd;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
 /* ====== REDUIRE LES ESPACES DES SECTIONS ====== */
 section {
   padding: 30px 20px; /* 30px vertical, 20px horizontal */

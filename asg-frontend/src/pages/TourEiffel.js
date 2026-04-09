@@ -1,34 +1,27 @@
-import React from "react";
+import React, { useState } from "react";
 import "./TourPage.css";
 
 function TourEiffel() {
+  const [formData, setFormData] = useState({
+    name: "", email: "", phone: "", date: "", persons: 1, duration: "3h"
+  });
+
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(`Réservation envoyée pour ${formData.name} !`);
+  };
+
   return (
     <div className="tour-page">
-      {/* HEADER */}
-      <div className="tour-header">
+
+      <header className="tour-header">
         <h1>Tour Eiffel</h1>
-        <p>Visitez le monument emblématique de Paris</p>
-      </div>
+        <p>Découvrez la Tour Eiffel et Paris depuis le ciel.</p>
+      </header>
 
-      {/* DESCRIPTION */}
-      <section className="description-section">
-        <h2>Description</h2>
-        <p>
-          Montez au sommet de la Tour Eiffel et admirez Paris depuis les hauteurs.
-        </p>
-      </section>
-
-      {/* PRICING */}
-      <section className="pricing-section">
-        <h2>Prix</h2>
-        <ul>
-          <li>Adulte : 25€</li>
-          <li>Enfant : 12€</li>
-          <li>Accès sommet : +10€</li>
-        </ul>
-      </section>
-
-      {/* MÉDIAS */}
       <section className="media-section">
         <h2>Vidéos</h2>
         <div className="media-grid">
@@ -42,7 +35,7 @@ function TourEiffel() {
         <div className="media-grid">
           <div className="media-placeholder">Photo 1</div>
           <div className="media-placeholder">Photo 2</div>
-	  <div className="media-placeholder">Photo 3</div>
+          <div className="media-placeholder">Photo 3</div>
         </div>
       </section>
 
@@ -54,33 +47,54 @@ function TourEiffel() {
         </div>
       </section>
 
-      {/* FORMULAIRE RÉSERVATION */}
+      <section className="description-section">
+        <h2>Description</h2>
+        <p>Visite de la Tour Eiffel avec vue panoramique sur Paris.</p>
+      </section>
+
+      <section className="pricing-section">
+        <h2>Prix</h2>
+        <ul>
+          <li>Tour Eiffel : 45 € / personne</li>
+          <li>Durée : 2h</li>
+        </ul>
+      </section>
+
       <section className="booking-form-section">
         <h2>Réserver maintenant</h2>
-        <form className="booking-form">
-          <label>
-            Nom complet
-            <input type="text" placeholder="Votre nom" />
+
+        <form className="booking-form" onSubmit={handleSubmit}>
+          <label>Nom
+            <input type="text" name="name" value={formData.name} onChange={handleChange} />
           </label>
-          <label>
-            Email
-            <input type="email" placeholder="Votre email" />
+
+          <label>Email
+            <input type="email" name="email" value={formData.email} onChange={handleChange} />
           </label>
-          <label>
-            Nombre de personnes
-            <input type="number" placeholder="Nombre de personnes" />
+
+          <label>Téléphone
+            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} />
           </label>
-          <label>
-            Date
-            <input type="date" />
+
+          <label>Date
+            <input type="date" name="date" value={formData.date} onChange={handleChange} />
           </label>
-          <label>
-            Durée (heures)
-            <input type="number" placeholder="Durée" />
+
+          <label>Personnes
+            <input type="number" name="persons" value={formData.persons} onChange={handleChange} />
           </label>
+
+          <label>Durée
+            <select name="duration" value={formData.duration} onChange={handleChange}>
+              <option value="2h">2h</option>
+              <option value="3h">3h</option>
+            </select>
+          </label>
+
           <button type="submit">Réserver</button>
         </form>
       </section>
+
     </div>
   );
 }
